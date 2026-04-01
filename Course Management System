@@ -1,0 +1,153 @@
+import java.util.*;
+
+class Course {
+    int id;
+    String name;
+
+    Course(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+}
+
+class Student {
+    int id;
+    String name;
+
+    Student(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+}
+
+class Enrollment {
+    Student student;
+    Course course;
+
+    Enrollment(Student student, Course course) {
+        this.student = student;
+        this.course = course;
+    }
+}
+
+public class CourseManagementSystem {
+    static List<Course> courses = new ArrayList<>();
+    static List<Student> students = new ArrayList<>();
+    static List<Enrollment> enrollments = new ArrayList<>();
+
+    static Scanner sc = new Scanner(System.in);
+
+    public static void main(String[] args) {
+        int choice;
+
+        do {
+            System.out.println("\n--- Course Management System ---");
+            System.out.println("1. Add Course");
+            System.out.println("2. View Courses");
+            System.out.println("3. Add Student");
+            System.out.println("4. Enroll Student");
+            System.out.println("5. View Enrollments");
+            System.out.println("0. Exit");
+            System.out.print("Enter choice: ");
+            choice = sc.nextInt();
+
+            switch (choice) {
+                case 1:
+                    addCourse();
+                    break;
+                case 2:
+                    viewCourses();
+                    break;
+                case 3:
+                    addStudent();
+                    break;
+                case 4:
+                    enrollStudent();
+                    break;
+                case 5:
+                    viewEnrollments();
+                    break;
+                case 0:
+                    System.out.println("Exiting...");
+                    break;
+                default:
+                    System.out.println("Invalid choice!");
+            }
+        } while (choice != 0);
+    }
+
+    static void addCourse() {
+        System.out.print("Enter Course ID: ");
+        int id = sc.nextInt();
+        sc.nextLine();
+        System.out.print("Enter Course Name: ");
+        String name = sc.nextLine();
+
+        courses.add(new Course(id, name));
+        System.out.println("Course added successfully!");
+    }
+
+    static void viewCourses() {
+        if (courses.isEmpty()) {
+            System.out.println("No courses available.");
+            return;
+        }
+        for (Course c : courses) {
+            System.out.println("ID: " + c.id + ", Name: " + c.name);
+        }
+    }
+
+    static void addStudent() {
+        System.out.print("Enter Student ID: ");
+        int id = sc.nextInt();
+        sc.nextLine();
+        System.out.print("Enter Student Name: ");
+        String name = sc.nextLine();
+
+        students.add(new Student(id, name));
+        System.out.println("Student added successfully!");
+    }
+
+    static void enrollStudent() {
+        System.out.print("Enter Student ID: ");
+        int sid = sc.nextInt();
+        System.out.print("Enter Course ID: ");
+        int cid = sc.nextInt();
+
+        Student s = null;
+        Course c = null;
+
+        for (Student st : students) {
+            if (st.id == sid) {
+                s = st;
+                break;
+            }
+        }
+
+        for (Course co : courses) {
+            if (co.id == cid) {
+                c = co;
+                break;
+            }
+        }
+
+        if (s != null && c != null) {
+            enrollments.add(new Enrollment(s, c));
+            System.out.println("Student enrolled successfully!");
+        } else {
+            System.out.println("Invalid Student ID or Course ID.");
+        }
+    }
+
+    static void viewEnrollments() {
+        if (enrollments.isEmpty()) {
+            System.out.println("No enrollments found.");
+            return;
+        }
+
+        for (Enrollment e : enrollments) {
+            System.out.println("Student: " + e.student.name +
+                               " -> Course: " + e.course.name);
+        }
+    }
+}
